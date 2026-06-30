@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>🔢 數字測運程</title>
+<meta name="description" content="輸入專屬數字，揭開你的運程密碼！個人化漫畫風運程卡片，每日運勢一目了然。">
+<meta name="theme-color" content="#1a1a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f1a;--card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);--accent:#f5a623;--accent2:#e84393;--accent3:#6c5ce7;--accent4:#00cec9;--text:#e8e8f0;--sub:rgba(255,255,255,0.5);--glow:rgba(245,166,35,0.3);--radius:16px;--font:'Noto Sans HK',system-ui,-apple-system,sans-serif;--el-fire:#e84393;--el-water:#00cec9;--el-wood:#00b894;--el-metal:#fdcb6e;--el-earth:#e17055}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.6}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="starfield" id="starfield"></div>
+<div class="loading-overlay" id="loading"><div class="loading-orb"></div><div class="loading-text">🔮 運算中...</div></div>
+<div class="toast" id="toast"></div>
+<div class="app">
+  <header class="header"><h1>🔢 數字測運程</h1><p>輸入你的專屬數字，揭開運程密碼</p></header>
+  <section class="input-section"><div class="input-card">
+    <div class="input-label"><span style="font-size:1.2rem">🔑</span> 你嘅幸運數字</div>
+    <input class="num-input" id="numInput" type="text" inputmode="numeric" placeholder="輸入任意數字" maxlength="20" autocomplete="off">
+    <div class="date-row">
+      <label>📅 日期</label>
+      <input type="date" id="dateInput">
+      <select class="range-select" id="rangeSelect">
+        <option value="day">今日</option>
+        <option value="week">本週</option>
+        <option value="month">本月</option>
+        <option value="year">今年</option>
+      </select>
+    </div>
+    <button class="divinate-btn" id="divinateBtn" onclick="divinate()">✨ 測運程</button>
+  </div></section>
+  <section class="result-area" id="resultArea"></section>
+  <section class="history" id="historySection" style="display:none"><h3>📜 測算記錄</h3><div class="history-list" id="historyList"></div></section>
+  <footer class="footer">數字測運程 · 純屬娛樂 · 結果由算法隨機生成</footer>
+</div>
+<canvas id="exportCanvas"></canvas>
+<script src="app.js"></script>
+</body>
+</html>
